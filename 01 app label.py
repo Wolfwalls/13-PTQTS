@@ -1,6 +1,7 @@
 import sys
-from PyQt5.QtWidgets import QApplication, QMainWindow
-from PyQt5.QtGui import QIcon
+from PyQt5.QtWidgets import QApplication, QMainWindow, QLabel # added Qlabel
+from PyQt5.QtGui import QIcon, QFont # added QFont
+from PyQt5.QtCore import Qt # added for text alignment
 
 """
 sys: This is a built-in Python module that provides access to variables and functions that interact with the Python interpreter.
@@ -18,6 +19,20 @@ class MainWindow(QMainWindow):
         #x: distance from left edge
         #y: distance from the top of your screen
         self.setWindowIcon(QIcon("Images/Guest V1.png"))
+        #added - Label:
+        self.label = QLabel("Knockofftrakill", self)
+        #added - change label font:
+        self.label.setFont(QFont("Arial", 40))
+        #added - placing label:
+        self.label.setGeometry(0,0,500,100)
+        self.label.setStyleSheet(
+            "color: rgb(125, 0, 0); " # can write color names, hex-codes, and rgb(Red, Green, Blue)
+            "background-color: #87CEFA"
+            "font-weight: bold; "
+            "font-style: italic;"
+            "text-decoration: underline;"
+        )
+        self.label.setAlignment(Qt.AlignCenter)
 
 
 def main():
